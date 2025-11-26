@@ -1,12 +1,10 @@
-"use client"
-
-import React from "react"
-import { User, Settings, LogOut } from "lucide-react"
-import { useAppStore } from "@/store/appStore"
+import React from "react";
+import { User, Settings, LogOut } from "lucide-react";
+import { useAppStore } from "@/store/appStore";
 
 export const Header: React.FC = () => {
-  const { currentUser } = useAppStore()
-  const [showDropdown, setShowDropdown] = React.useState(false)
+  const { currentUser } = useAppStore();
+  const [showDropdown, setShowDropdown] = React.useState(false);
 
   return (
     <header className="bg-bg-secondary border-b border-bg-tertiary sticky top-0 z-10">
@@ -20,7 +18,9 @@ export const Header: React.FC = () => {
               className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-bg-tertiary transition-colors"
             >
               <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
-                <span className="text-white text-sm font-semibold">{currentUser?.charAt(0).toUpperCase()}</span>
+                <span className="text-white text-sm font-semibold">
+                  {currentUser?.charAt(0).toUpperCase()}
+                </span>
               </div>
               <span className="text-text-primary text-sm">{currentUser}</span>
             </button>
@@ -45,5 +45,5 @@ export const Header: React.FC = () => {
         </div>
       </div>
     </header>
-  )
-}
+  );
+};
